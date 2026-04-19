@@ -110,7 +110,7 @@ export const DRAGONS_DATA = [
     name: "Cannibal",
     rider: "None",
     house: "Wild",
-    status: "Unknown (Disappeared)",
+    status: "Unknown",
     born: "Dragonstone",
     description: "A terrifying wild dragon of Dragonstone. Known for his coal-black scales and malevolent nature, he earned his name by devouring the carcasses of dead dragons and consuming dragon eggs. He was never tamed by any man and simply vanished into legend after the Dance of the Dragons.",
     icon: "💀"
