@@ -103,9 +103,10 @@ function ProjectNotes({ isOpen, onClose }) {
             <h3 className="text-xl font-bold flex items-center gap-2" style={{ color: 'var(--citadel-text)' }}>
               <span style={{ color: 'var(--citadel-accent)' }}>🔍</span> Smart Search Scoring
             </h3>
-            <p className="text-sm leading-relaxed opacity-70" style={{ color: 'var(--citadel-text)' }}>
+            <p className="text-sm text-left leading-relaxed opacity-70" style={{ color: 'var(--citadel-text)' }}>
               Developed a custom relevance algorithm that prioritizes <span className="font-bold">Exact Name Matches</span>
-              and <span className="font-bold">Prefix Searches</span> over generic substring filtering.
+              and <span className="font-bold">Prefix Searches</span> over generic substring filtering, 
+              ensuring the most relevant lore is always at the top of the archives.
             </p>
           </div>
 
@@ -117,7 +118,7 @@ function ProjectNotes({ isOpen, onClose }) {
             <h3 className="text-xl font-bold flex items-center gap-2" style={{ color: 'var(--citadel-text)' }}>
               <span style={{ color: 'var(--citadel-accent)' }}>🎨</span> Premium UX Design
             </h3>
-            <p className="text-sm leading-relaxed opacity-70" style={{ color: 'var(--citadel-text)' }}>
+            <p className="text-sm text-left leading-relaxed opacity-70" style={{ color: 'var(--citadel-text)' }}>
               Utilized <span className="font-bold">Glassmorphism</span> and dynamic CSS animations.
               Implemented an <span className="font-bold">Atmospheric Audio System</span> that cross-fades
               tracks according to the current "Great House" or page the user is exploring.
@@ -129,7 +130,7 @@ function ProjectNotes({ isOpen, onClose }) {
         {/* Footer credits 
             Attribution section with my name and project context. Professional touch.
         */}
-        <div className="mt-12 pt-8 border-t flex flex-col items-center" style={{ borderColor: 'var(--citadel-border)' }}>
+        <div className="mt-12 pt-8 border-t flex flex-col items-start" style={{ borderColor: 'var(--citadel-border)' }}>
           <p className="text-xs font-black uppercase tracking-widest mb-4 opacity-50" style={{ color: 'var(--citadel-text)' }}>Developed by</p>
           <div className="text-2xl font-black tracking-widest" style={{ color: 'var(--citadel-text)' }}>Yiğit's Game of Thrones WIKI</div>
           <p className="text-xs mt-2 uppercase opacity-50" style={{ color: 'var(--citadel-accent)' }}>Made Exclusively for Spring 2026 - Web Programming</p>
