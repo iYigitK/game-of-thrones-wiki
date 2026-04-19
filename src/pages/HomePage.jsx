@@ -57,9 +57,9 @@ function HomePage() {
         </div>
 
         {/* NAVIGATION GRID */}
-        {/* Navigation grid with three cards for Characters, Houses, and Books. 
+        {/* Navigation grid with four cards for Characters, Houses, Books, and Dragons. 
             Each card has a hover effect and plays a sound when clicked. */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
 
           {/* Characters Card */}
           {/* Three clickable cards that take you to Characters, Houses, or Books.
@@ -109,6 +109,22 @@ function HomePage() {
             <div className="text-5xl mb-6 group-hover:scale-110 transition-transform">📖</div>
             <h2 className="text-2xl font-bold group-hover:opacity-80 transition-colors" style={{ color: 'var(--citadel-accent)' }}>Books</h2>
             <p className="mt-4 text-sm leading-relaxed font-medium opacity-70" style={{ color: 'var(--citadel-text)' }}>Explore the compiled archives of the known world.</p>
+          </Link>
+
+          {/* Dragons Card */}
+          <Link
+            to="/dragons"
+            onClick={() => playSFX('parchment')}
+            className="group backdrop-blur-xl border rounded-2xl p-10 transition-all hover:-translate-y-2 shadow-xl"
+            style={{
+              backgroundColor: 'var(--citadel-surface)',
+              borderColor: 'var(--citadel-border)',
+              boxShadow: 'var(--citadel-shadow)'
+            }}
+          >
+            <div className="text-5xl mb-6 group-hover:scale-110 transition-transform">🐉</div>
+            <h2 className="text-2xl font-bold group-hover:opacity-80 transition-colors" style={{ color: 'var(--citadel-accent)' }}>Dragons</h2>
+            <p className="mt-4 text-sm leading-relaxed font-medium opacity-70" style={{ color: 'var(--citadel-text)' }}>Behold the legendary fire-breathers of Old Valyria.</p>
           </Link>
         </div>
       </div>

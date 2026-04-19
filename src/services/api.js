@@ -10,14 +10,16 @@
  * 3. In-memory Caching: Prevents repetitive network calls for the same entity.
  */
 
+import { DRAGONS_DATA } from '../data/dragons';
+
 /* The base URL for the official Game of Thrones API */
 const BASE_URL = "https://anapioficeandfire.com/api";
 
 /* 
  * In-memory cache for entity names.
  * Since the API returns links as URLs (like father: "api/characters/123"),
- * we need to fetch those URLs to get the actual names. 
- * This Map stores those names so we don't hit the server twice for the same person.
+ * I need to fetch those URLs to get the actual names. 
+ * This Map stores those names so I don't hit the server twice for the same person.
  */
 const nameCache = new Map();
 
@@ -28,16 +30,16 @@ const nameCache = new Map();
  * It checks the cache first, and if nothing is there, it fetches the data.
  */
 export async function fetchNameFromUrl(url) {
-  // If the URL is empty or undefined, we return null immediately
+  // If the URL is empty or undefined, I return null immediately
   if (!url) return null;
 
   /* 
    * Maester's trick: Sometimes the API returns a direct name instead of a URL.
-   * If it doesn't start with 'http', we assume it's already a name and return it.
+   * If it doesn't start with 'http', I assume it's already a name and return it.
    */
   if (!url.startsWith('http')) return url;
 
-  // Check if we've already fetched this name before to save bandwidth
+  // Check if I've already fetched this name before to save bandwidth
   if (nameCache.has(url)) return nameCache.get(url);
 
   try {
@@ -70,7 +72,7 @@ export async function fetchNameFromUrl(url) {
  * Fetches a list of characters with a specific page size for pagination.
  */
 export async function getCharacters(page = 1) {
-  // We use backticks for template literals to inject the page number
+  // I use backticks for template literals to inject the page number
   const response = await fetch(`${BASE_URL}/characters?page=${page}&pageSize=20`);
   if (!response.ok) throw new Error("Failed to fetch characters");
   return response.json();
@@ -111,7 +113,7 @@ const MAESTERS_CORRECTIONS = {
  * getCharacterById
  * ----------------
  * Fetches data for a single person. 
- * This is where we apply the "Maester's Corrections" overrides.
+ * This is where I apply the "Maester's Corrections" overrides.
  */
 export async function getCharacterById(id) {
   const response = await fetch(`${BASE_URL}/characters/${id}`);
@@ -119,8 +121,8 @@ export async function getCharacterById(id) {
   const data = await response.json();
 
   /* 
-   * Check if this character ID exists in our manual corrections list.
-   * If it does, we merge the official API data with our manual fixes.
+   * Check if this character ID exists in my manual corrections list.
+   * If it does, I merge the official API data with my manual fixes.
    */
   if (MAESTERS_CORRECTIONS[id]) {
     return { ...data, ...MAESTERS_CORRECTIONS[id] };
@@ -159,7 +161,7 @@ export async function getHouseById(id) {
  * getBooks
  * ---------
  * Fetches all books in the series. 
- * There are fewer than 20 books, so we don't really need pagination here.
+ * There are fewer than 20 books, so I don't really need pagination here.
  */
 export async function getBooks() {
   const response = await fetch(`${BASE_URL}/books`);
@@ -184,4 +186,21 @@ export async function getCharacterNameFromUrl(url) {
   if (!response.ok) return 'Unknown'
   const data = await response.json()
   return data.name || 'Unknown'
+}
+
+/**
+ * THE DRAGON ARCHIVES
+ * -------------------
+ * Helper functions to access the manually curated dragon records.
+ * These mimic the structure of our other API calls for consistency.
+ */
+export async function getDragons() {
+  // I return a promise to match the async nature of the rest of the API
+  return DRAGONS_DATA;
+}
+
+export async function getDragonById(id) {
+  const dragon = DRAGONS_DATA.find(d => d.id === id);
+  if (!dragon) throw new Error("Dragon not found in the archives!");
+  return dragon;
 }

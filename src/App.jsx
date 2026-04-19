@@ -9,6 +9,7 @@ import HomePage from './pages/HomePage'
 import CharactersPage from './pages/CharactersPage'
 import HousesPage from './pages/HousesPage'
 import BooksPage from './pages/BooksPage'
+import DragonsPage from './pages/DragonsPage'
 import DetailPage from './pages/DetailPage'
 
 /**
@@ -38,6 +39,7 @@ function AppContent() {
         <Route path="/characters" element={<CharactersPage />} />
         <Route path="/houses" element={<HousesPage />} />
         <Route path="/books" element={<BooksPage />} />
+        <Route path="/dragons" element={<DragonsPage />} />
         <Route path="/detail/:type/:id" element={<DetailPage />} />
       </Routes>
     </div>

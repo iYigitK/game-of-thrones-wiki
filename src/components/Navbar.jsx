@@ -53,7 +53,8 @@ function Navbar() {
                 { path: '/', label: 'Home' },
                 { path: '/characters', label: 'Characters' },
                 { path: '/houses', label: 'Houses' },
-                { path: '/books', label: 'Books' }
+                { path: '/books', label: 'Books' },
+                { path: '/dragons', label: 'Dragons' }
               ].map(link => (
                 <Link
                   key={link.path}

@@ -15,6 +15,7 @@ const TRACK_NAMES = {
   '/characters': 'House Stark (Slowed)',
   '/houses': 'Rains of Castamere (Slowed)',
   '/books': 'The Crown of Jaehaerys (Slowed)',
+  '/dragons': 'The Power of Prophecy (Slowed)'
 };
 
 /**
@@ -36,12 +37,13 @@ function NowPlaying() {
    */
   const currentTrackName = useMemo(() => {
     const path = location.pathname;
-    
+
     // Check path startsWith/includes to handle detail pages as well
     if (path.startsWith('/characters') || path.includes('/detail/characters')) return TRACK_NAMES['/characters'];
     if (path.startsWith('/houses') || path.includes('/detail/houses')) return TRACK_NAMES['/houses'];
     if (path.startsWith('/books') || path.includes('/detail/books')) return TRACK_NAMES['/books'];
-    
+    if (path.startsWith('/dragons') || path.includes('/detail/dragons')) return TRACK_NAMES['/dragons'];
+
     return TRACK_NAMES['/'] || 'Main Titles (Slowed)';
   }, [location.pathname]);
 
@@ -52,16 +54,16 @@ function NowPlaying() {
   return (
     <div className="fixed bottom-8 left-8 z-50 animate-slide-up">
       {/* THEMED FLOATING WIDGET */}
-      <div 
+      <div
         className="backdrop-blur-xl border px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-4 group transition-all"
-        style={{ 
-          backgroundColor: 'var(--citadel-surface)', 
+        style={{
+          backgroundColor: 'var(--citadel-surface)',
           borderColor: 'var(--citadel-accent)',
           opacity: '0.9',
           boxShadow: 'var(--citadel-shadow)'
         }}
       >
-        
+
         {/* ANIMATED SOUND WAVES */}
         <div className="flex items-end gap-1 h-4 w-6">
           <div className="w-1 animate-[soundWave_0.8s_ease-in-out_infinite] h-[40%]" style={{ backgroundColor: 'var(--citadel-accent)' }} />

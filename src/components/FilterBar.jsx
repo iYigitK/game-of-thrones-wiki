@@ -55,7 +55,7 @@ function FilterBar({ filters, onFilterChange, config }) {
                 borderColor: 'var(--citadel-border)',
                 color: 'var(--citadel-text)',
                 '--tw-ring-color': 'var(--citadel-accent)',
-                /* We hide the default browser dropdown arrow and add our own SVG arrow icon
+                /* I hide the default browser dropdown arrow and add my own SVG arrow icon
                    for consistent styling across browsers. backgroundImage with encoded SVG trick. */
                 backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`,
                 backgroundRepeat: 'no-repeat',

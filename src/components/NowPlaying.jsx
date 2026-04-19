@@ -9,6 +9,7 @@ const TRACK_NAMES = {
   '/characters': 'House Stark (Slowed)',
   '/houses': 'Rains of Castamere (Slowed)',
   '/books': 'The Crown of Jaehaerys (Slowed)',
+  '/dragons': 'The Power of Prophecy (Slowed)',
 };
 
 /**
@@ -36,6 +37,7 @@ function NowPlaying() {
     if (path.startsWith('/characters') || path.includes('/detail/characters')) return TRACK_NAMES['/characters'];
     if (path.startsWith('/houses') || path.includes('/detail/houses')) return TRACK_NAMES['/houses'];
     if (path.startsWith('/books') || path.includes('/detail/books')) return TRACK_NAMES['/books'];
+    if (path.startsWith('/dragons') || path.includes('/detail/dragons')) return TRACK_NAMES['/dragons'];
 
     return TRACK_NAMES['/'] || 'Main Titles (Slowed)';
   }, [location.pathname]);

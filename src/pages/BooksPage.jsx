@@ -9,7 +9,7 @@ import FilterBar from '../components/FilterBar'
  * BOOKS PAGE
  * ----------
  * This page lists the primary "A Song of Ice and Fire" book series.
- * Unlike the characters/houses, we don't need a heavy background synchronization here. 
+ * Unlike the characters/houses, I don't need a heavy background synchronization here. 
  * Archiving is a slow process, but for these 12 sacred scrolls, the work of the Great 
  * Masters is manageable enough to keep in memory without constant raven-mail syncs.
  * 
@@ -26,7 +26,7 @@ import FilterBar from '../components/FilterBar'
 function BooksPage() {
   const { playSFX } = useAudio();
   /* --- STATE MANAGEMENT --- 
-     This is where we store the data that will be used in the page.
+     This is where I store the data that will be used in the page.
 
      - books: This state holds the list of books that will be displayed on the page.
      - allBooks: This state holds the list of all books that are available in the 
@@ -82,8 +82,8 @@ function BooksPage() {
    * DYNAMIC FILTER OPTIONS
    * -----------------------
    * Sorting through the archives requires mental fortitude.
-   * I use useMemo (the Maester's gift) to keep these lists in our active mind,
-   * so we don't have to re-read every dusty shelf when the user simply scrolls.
+   * I use useMemo (the Maester's gift) to keep these lists in my active mind,
+   * so I don't have to re-read every dusty shelf when the user simply scrolls.
    */
   const authors = useMemo(() => { // Extracts unique author names (George R.R. Martin) from all books for filter dropdown.
     const set = new Set(allBooks.flatMap(b => b.authors));
@@ -175,7 +175,7 @@ function BooksPage() {
 
   /* Extracts the ID from the record's URL property
      Every record in the archives has a hidden key, a "True Name"
-     etched in the URI ink. We extract it to navigate the maze of the Citadel. 
+     etched in the URI ink. I extract it to navigate the maze of the Citadel. 
      Every API record has a URL like ".../books/5". This extracts the "5" for routing.
   */
   const getId = (url) => url.split('/').pop()
@@ -257,7 +257,7 @@ function BooksPage() {
               }}>
               {/* 
                   VIRTUAL BOOK COVER 
-                  A tribute to the illuminated manuscripts of old. Though we 
+                  A tribute to the illuminated manuscripts of old. Though I 
                   lack the gold leaf of the Reach, these icons lead the way.
               */}
               <div

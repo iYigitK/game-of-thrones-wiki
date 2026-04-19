@@ -90,7 +90,7 @@ function CharacterCard({ character }) {
           </div>
 
           {/* PARENTS SECTION: Displays previously resolved names 
-              - Only renders if we successfully fetched at least one 
+              - Only renders if I successfully fetched at least one 
                 parent name.
               - For example, it shows "Father: Eddard Stark" and
                 "Mother: Catelyn Stark" in small text.

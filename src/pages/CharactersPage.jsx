@@ -37,7 +37,7 @@ import CharacterCard from '../components/CharacterCard'
  * of requests every single time someone visits, I cache everything locally.
  * 
  * Think of it like the maesters copying scrolls into their personal library.
- * Once we have a character recorded, we don't need to ask the Citadel again.
+ * Once I have a character recorded, I don't need to ask the Citadel again.
 */
 
 /* 
@@ -47,12 +47,12 @@ import CharacterCard from '../components/CharacterCard'
  * remaining 2114 in the background. It's like having a maester's apprentice
  * working in the back room while you read in the front hall.
  * 
- * The 200ms delay between requests is intentional - we're being polite to
+ * The 200ms delay between requests is intentional - I'm being polite to
  * the API, like a well-mannered guest at a Tyrell feast.
  */
 function CharactersPage() {
   /* --- STATE MANAGEMENT --- 
-    This is where we store the data that will be used in the page.
+    This is where I store the data that will be used in the page.
 
     - characters: This state holds the list of characters that will be displayed on the page.
     - allCharacters: This state holds the list of all characters that are available in the 
@@ -98,19 +98,19 @@ function CharactersPage() {
   /* 
    * [1] INITIAL LOAD & CLEANUP
    * --------------------------
-   * When the page first loads, we check if we already have the data in 
-   * the browser's localStorage. If not, we start the background syncronization.
+   * When the page first loads, I check if I already have the data in 
+   * the browser's localStorage. If not, I start the background syncronization.
    * 
-   * Check if we have characters stored locally from a previous visit.
-   * Like finding notes you left in a book. If the cache is incomplete
+   * Check if I have characters stored locally from a previous visit.
+   * Like finding notes I left in a book. If the cache is incomplete
    * (less than 95% of expected 2134 characters), trigger a background sync.
    */
   useEffect(() => {
     const cached = localStorage.getItem('got_characters_cache');
     if (cached) {
       /* 
-       * We first check our local shelves for existing records.
-       * If the ink is dry and the scrolls are complete, we avoid sending 
+       * I first check my local shelves for existing records.
+       * If the ink is dry and the scrolls are complete, I avoid sending 
        * more ravens to the distant Citadel servers.
        */
       const parsed = JSON.parse(cached);
@@ -118,7 +118,7 @@ function CharactersPage() {
       /* 
        * Data Integrity Check:
        * Sometimes the cache might get corrupted or have duplicates.
-       * We use a Map to ensure every character has a unique URL.
+       * I use a Map to ensure every character has a unique URL.
        */
       const uniqueMap = new Map();
       parsed.forEach(c => {
@@ -131,7 +131,7 @@ function CharactersPage() {
       /* Save the cleaned list back to storage */
       localStorage.setItem('got_characters_cache', JSON.stringify(cleanedList));
 
-      /* If we have significantly less than the total, keep syncing in background */
+      /* If I have significantly less than the total, keep syncing in background */
       if (cleanedList.length < TOTAL_EXPECTED * 0.95) {
         setSyncing(true);
       }
@@ -163,8 +163,8 @@ function CharactersPage() {
       try {
         /* 
          * The Great Chronicling: 
-         * We loop until we reach the TOTAL_EXPECTED number of souls. 
-         * We send out ravens (API calls) in flocks of 50 records at a time.
+         * I loop until I reach the TOTAL_EXPECTED number of souls. 
+         * I send out ravens (API calls) in flocks of 50 records at a time.
          */
         while (isMounted && characterMap.size < TOTAL_EXPECTED) {
           const response = await fetch(`https://anapioficeandfire.com/api/characters?page=${currentPage}&pageSize=50`)
@@ -182,7 +182,7 @@ function CharactersPage() {
             }
           });
 
-          /* Update the state and cache every time we get a fresh batch of 50 */
+          /* Update the state and cache every time I get a fresh batch of 50 */
           if (addedCount > 0) {
             const newList = Array.from(characterMap.values());
             setAllCharacters(newList);
@@ -191,7 +191,7 @@ function CharactersPage() {
           }
 
           currentPage++;
-          // A moment's rest for the ravens; we must not weary our messengers 
+          // A moment's rest for the ravens; I must not weary my messengers 
           // or overwhelm the high septon's servers.
           await new Promise(r => setTimeout(r, 200));
         }
@@ -212,11 +212,11 @@ function CharactersPage() {
   /* 
    * DYNAMIC FILTER OPTIONS
    * -----------------------
-   * Instead of hardcoding cultures, we extract all unique cultures 
-   * from the list we just fetched!
+   * Instead of hardcoding cultures, I extract all unique cultures 
+   * from the list I just fetched!
    * 
-   * Extract all unique culture values from our character database to populate
-   * the filter dropdown. Memoized so we don't rebuild this list on every render.
+   * Extract all unique culture values from my character database to populate
+   * the filter dropdown. Memoized so I don't rebuild this list on every render.
    * Only recalculates when allCharacters changes.
    */
   const cultures = useMemo(() => {
@@ -303,7 +303,7 @@ function CharactersPage() {
     const results = filteredResults || [];
 
     /* 
-     * If there's no active search/filter, we show the paginated baseline list.
+     * If there's no active search/filter, I show the paginated baseline list.
      */
     if (!search.trim() && !filters.gender && !filters.culture && !filters.status) {
       const startIndex = (page - 1) * 20;
@@ -312,7 +312,7 @@ function CharactersPage() {
       setCharacters(sortedBaseline.slice(startIndex, startIndex + 20));
     } else {
       /* 
-       * If searching, we show the top 40 matches without pagination 
+       * If searching, I show the top 40 matches without pagination 
        * (Users expect a single list when searching).
        */
       setCharacters(results.slice(0, 40));
@@ -435,7 +435,7 @@ function CharactersPage() {
               page={page}
               setPage={setPage}
               hasMore={page * 20 < TOTAL_EXPECTED}
-              /* Disable pagination if we are still doing the initial heavy sync */
+              /* Disable pagination if I am still doing the initial heavy sync */
               disabled={syncing && characters.length === 0}
             />
           )}

@@ -40,7 +40,7 @@ function AudioController() {
    * [2] ROUTE-BASED TRACK SWITCHING
    * -------------------------------
    * Detects which page user is on and selects the appropriate MP3 file.
-   * Home = Main Title, Characters = Stark, Houses = Lannister, Books = Targaryen.
+   * Home = Main Title, Characters = Stark, Houses = Lannister, Books/Dragons = Targaryen.
    */
   useEffect(() => {
     const path = location.pathname;
@@ -53,13 +53,15 @@ function AudioController() {
       newTrack = '/audio/houses.mp3';
     } else if (path.startsWith('/books') || path.includes('/detail/books')) {
       newTrack = '/audio/books.mp3';
+    } else if (path.startsWith('/dragons') || path.includes('/detail/dragons')) {
+      newTrack = '/audio/dragons.mp3';
     }
 
     if (newTrack !== currentTrack) {
       if (audioRef.current && isPlaying) {
         /* --- FADE OUT LOGIC --- 
-           When switching tracks, gradually reduce volume from 1.0 to 0.0 over 500ms.
-           This prevents jarring audio cuts. Once faded, we swap the audio source.
+           When switching tracks, I gradually reduce volume from 1.0 to 0.0 over 500ms.
+           This prevents jarring audio cuts. Once faded, I swap the audio source.
         */
         let volume = isMuted ? 0 : 1;
         const fadeOut = setInterval(() => {
@@ -68,7 +70,7 @@ function AudioController() {
             audioRef.current.volume = volume;
           } else {
             clearInterval(fadeOut);
-            // Once faded out, we officially change the source URL
+            // Once faded out, I officially change the source URL
             setCurrentTrack(newTrack);
           }
         }, 50);
@@ -89,7 +91,7 @@ function AudioController() {
   useEffect(() => {
     if (audioRef.current && currentTrack && hasInteracted) {
       if (isPlaying) {
-        // If the source has changed, reload the element
+        // If the source has changed, I reload the element
         if (audioRef.current.src !== window.location.origin + currentTrack) {
           audioRef.current.src = currentTrack;
           audioRef.current.load();

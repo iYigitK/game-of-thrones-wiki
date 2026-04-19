@@ -7,13 +7,13 @@ import * as api from '../services/api'
  * -----------
  * A dynamic page that handles Characters, Houses, and Books.
  * 
- * The deep archive - where we reveal everything the Citadel knows about a
+ * The deep archive - where I reveal everything the Citadel knows about a
  * single character, house, or book.
  * 
  * THE NAME RESOLUTION CHALLENGE:
- * The API doesn't give us names directly for relationships. Instead, it gives
- * URLs. We have to fetch each URL separately to get the actual name. This is 
- * why loading can take a moment - we're chasing references through the archive.
+ * The API doesn't give me names directly for relationships. Instead, it gives
+ * URLs. I have to fetch each URL separately to get the actual name. This is 
+ * why loading can take a moment - I'm chasing references through the archive.
  * 
  * It's like reading a book where every character mention is a footnote that
  * points to another book on another shelf. Tedious, but thorough.
@@ -24,12 +24,12 @@ import * as api from '../services/api'
  * --------------------------
  * Relationships in Westeros are complicated (understatement of the century).
  * 
- * Example: Arya Stark's father is stored as a URL. We fetch that URL, which
- * returns Ned Stark's full record. Then we extract his name. Same for mother,
+ * Example: Arya Stark's father is stored as a URL. I fetch that URL, which
+ * returns Ned Stark's full record. Then I extract his name. Same for mother,
  * spouse, allegiances, etc.
  * 
  * Some characters have empty strings for parents (bastards, orphans, or the
- * API just doesn't know). We handle those gracefully with "Not recorded".
+ * API just doesn't know). I handle those gracefully with "Not recorded".
  */
 function DetailPage() {
   const { type, id } = useParams()
@@ -41,7 +41,7 @@ function DetailPage() {
   const [error, setError] = useState(null)
 
   /* 
-   * This state holds the names of related entities that we resolved from URLs.
+   * This state holds the names of related entities that I resolved from URLs.
    * Example: { father: "Ned Stark", mother: "Catelyn Stark" }
    */
   const [resolvedNames, setResolvedNames] = useState({})

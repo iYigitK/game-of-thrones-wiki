@@ -68,7 +68,7 @@ function HousesPage() {
   /* 
    * [1] INITIAL CACHE LOAD
    * -----------------------
-   * On first mount, we attempt to recover the house archives from localStorage.
+   * On first mount, I attempt to recover the house archives from localStorage.
    * Same pattern as characters - load houses from localStorage if available.
    * 444 houses total. If cache is incomplete, trigger background synchronization.
    */
@@ -107,8 +107,8 @@ function HousesPage() {
    * This effect runs in the background. It fetches pages of 50 houses 
    * until the entire library is downloaded locally.
    * 
-   * Fetches remaining houses 50 at a time until we have all 444.
-   * Saves progress to localStorage after each batch.
+   * I fetch the remaining houses 50 at a time until I have all 444.
+   * I save my progress to localStorage after each batch.
    */
   useEffect(() => {
     let isMounted = true;
@@ -131,7 +131,7 @@ function HousesPage() {
 
           let addedCount = 0;
           data.forEach(h => {
-            // We ignore houses without names to keep the lists clean
+            // I ignore houses without names to keep the lists clean
             if (h.name && !houseMap.has(h.url)) {
               houseMap.set(h.url, h);
               addedCount++;
@@ -167,7 +167,7 @@ function HousesPage() {
   /* 
    * DYNAMIC REGION LIST
    * --------------------
-   * We build a list of all regions present in our data to use for the filter dropdown.
+   * I build a list of all regions present in my data to use for the filter dropdown.
    */
   const regions = useMemo(() => {
     /* Mapping the Geography of Power: Distilling the vast records into unique regions. */

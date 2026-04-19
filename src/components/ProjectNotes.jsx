@@ -108,6 +108,21 @@ function ProjectNotes({ isOpen, onClose }) {
               and <span className="font-bold">Prefix Searches</span> over generic substring filtering.
             </p>
           </div>
+          
+          {/* Section: Hybrid Data 
+              Explains the "Dragons" feature. Shows I can handle static data and API
+              data concurrently in a seamless UI.
+          */}
+          <div className="space-y-4">
+            <h3 className="text-xl font-bold flex items-center justify-center gap-2" style={{ color: 'var(--citadel-text)' }}>
+              <span style={{ color: 'var(--citadel-accent)' }}>🐲</span> Hybrid Data Management
+            </h3>
+            <p className="text-sm leading-relaxed opacity-70 text-center" style={{ color: 'var(--citadel-text)' }}>
+              Implemented a custom <span className="font-bold">Dragon's Chronicle</span> layer.
+              Since the public API lacks dragon records, I developed a static lore dataset that 
+              integrates seamlessly with the existing API service architecture.
+            </p>
+          </div>
 
           {/* Section: Aesthetics 
               Covers visual polish: glassmorphism, animations, atmospheric audio that changes
