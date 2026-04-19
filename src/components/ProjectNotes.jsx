@@ -48,7 +48,7 @@ function ProjectNotes({ isOpen, onClose }) {
           ✕
         </button>
 
-        <h2 className="text-4xl font-black mb-8 tracking-tighter uppercase italic" style={{ color: 'var(--citadel-accent)' }}>Maester's Project Notes</h2>
+        <h2 className="text-4xl font-black mb-8 tracking-tighter uppercase italic text-center" style={{ color: 'var(--citadel-accent)' }}>Maester's Project Notes</h2>
 
         {/* Section Grid 
             Two-column layout on desktop (md:grid-cols-2), single column on mobile.
@@ -61,10 +61,10 @@ function ProjectNotes({ isOpen, onClose }) {
               makes the wiki feel instant despite the API being slow.
           */}
           <div className="space-y-4">
-            <h3 className="text-xl font-bold flex items-center gap-2" style={{ color: 'var(--citadel-text)' }}>
+            <h3 className="text-xl font-bold flex items-center justify-center gap-2" style={{ color: 'var(--citadel-text)' }}>
               <span style={{ color: 'var(--citadel-accent)' }}>📖</span> Data & API Strategy
             </h3>
-            <p className="text-sm leading-relaxed opacity-70" style={{ color: 'var(--citadel-text)' }}>
+            <p className="text-sm leading-relaxed opacity-70 text-center" style={{ color: 'var(--citadel-text)' }}>
               Implemented a <span className="font-bold">LocalStorage Caching</span> system that backgrounds-syncs
               all 444+ houses and 2000+ characters. This ensures instant search results and bypasses the slow API rate limits.
             </p>
@@ -85,10 +85,10 @@ function ProjectNotes({ isOpen, onClose }) {
               Shows I understand data validation and can work around API limitations.
           */}
           <div className="space-y-4">
-            <h3 className="text-xl font-bold flex items-center gap-2" style={{ color: 'var(--citadel-text)' }}>
+            <h3 className="text-xl font-bold flex items-center justify-center gap-2" style={{ color: 'var(--citadel-text)' }}>
               <span style={{ color: 'var(--citadel-accent)' }}>🛠️</span> Manual Overrides
             </h3>
-            <p className="text-sm leading-relaxed opacity-70" style={{ color: 'var(--citadel-text)' }}>
+            <p className="text-sm leading-relaxed opacity-70 text-center" style={{ color: 'var(--citadel-text)' }}>
               Integrated a <span className="font-bold">Maester's Correction Layer</span>.
               Since the public API had missing lineage for key characters like Ramsay Bolton,
               I manually mapped their parentage in the codebase to ensure 100% accuracy.
@@ -100,13 +100,12 @@ function ProjectNotes({ isOpen, onClose }) {
               ranking with exact matches scoring 1000, prefix matches scoring 500, etc.
           */}
           <div className="space-y-4">
-            <h3 className="text-xl font-bold flex items-center gap-2" style={{ color: 'var(--citadel-text)' }}>
+            <h3 className="text-xl font-bold flex items-center justify-center gap-2" style={{ color: 'var(--citadel-text)' }}>
               <span style={{ color: 'var(--citadel-accent)' }}>🔍</span> Smart Search Scoring
             </h3>
-            <p className="text-sm text-left leading-relaxed opacity-70" style={{ color: 'var(--citadel-text)' }}>
+            <p className="text-sm leading-relaxed opacity-70 text-center" style={{ color: 'var(--citadel-text)' }}>
               Developed a custom relevance algorithm that prioritizes <span className="font-bold">Exact Name Matches</span>
-              and <span className="font-bold">Prefix Searches</span> over generic substring filtering, 
-              ensuring the most relevant lore is always at the top of the archives.
+              and <span className="font-bold">Prefix Searches</span> over generic substring filtering.
             </p>
           </div>
 
@@ -115,10 +114,10 @@ function ProjectNotes({ isOpen, onClose }) {
               per page. Shows attention to detail beyond just functionality.
           */}
           <div className="space-y-4">
-            <h3 className="text-xl font-bold flex items-center gap-2" style={{ color: 'var(--citadel-text)' }}>
+            <h3 className="text-xl font-bold flex items-center justify-center gap-2" style={{ color: 'var(--citadel-text)' }}>
               <span style={{ color: 'var(--citadel-accent)' }}>🎨</span> Premium UX Design
             </h3>
-            <p className="text-sm text-left leading-relaxed opacity-70" style={{ color: 'var(--citadel-text)' }}>
+            <p className="text-sm leading-relaxed opacity-70 text-center" style={{ color: 'var(--citadel-text)' }}>
               Utilized <span className="font-bold">Glassmorphism</span> and dynamic CSS animations.
               Implemented an <span className="font-bold">Atmospheric Audio System</span> that cross-fades
               tracks according to the current "Great House" or page the user is exploring.
@@ -130,7 +129,7 @@ function ProjectNotes({ isOpen, onClose }) {
         {/* Footer credits 
             Attribution section with my name and project context. Professional touch.
         */}
-        <div className="mt-12 pt-8 border-t flex flex-col items-start" style={{ borderColor: 'var(--citadel-border)' }}>
+        <div className="mt-12 pt-8 border-t flex flex-col items-center" style={{ borderColor: 'var(--citadel-border)' }}>
           <p className="text-xs font-black uppercase tracking-widest mb-4 opacity-50" style={{ color: 'var(--citadel-text)' }}>Developed by</p>
           <div className="text-2xl font-black tracking-widest" style={{ color: 'var(--citadel-text)' }}>Yiğit's Game of Thrones WIKI</div>
           <p className="text-xs mt-2 uppercase opacity-50" style={{ color: 'var(--citadel-accent)' }}>Made Exclusively for Spring 2026 - Web Programming</p>
