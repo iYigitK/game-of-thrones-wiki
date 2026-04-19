@@ -1,0 +1,142 @@
+import { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import ProjectNotes from './ProjectNotes'
+
+/**
+ * NAVBAR COMPONENT
+ * -----------------
+ * This is the main navigation header for the application.
+ * It's persistent across all pages because it's imported in App.jsx.
+ * 
+ * Logic Explanation:
+ * We use `useLocation` from react-router to highlight the "Active" link 
+ * so the user knows which archive they are currently browsing.
+ * 
+ * Props:
+ * - isMuted: Control for the volume (Muted/Unmuted).
+ * - setIsMuted: Setter for the volume state.
+ * - isPlaying: Control for the global theme music.
+ * - setIsPlaying: Setter for the music playback state.
+ */
+function Navbar({ isMuted, setIsMuted, isPlaying, setIsPlaying }) {
+  const location = useLocation()
+
+  // State to manage the visibility of the "Maester's Project Notes" modal
+  const [isNotesOpen, setIsNotesOpen] = useState(false)
+
+  /* Helper function to check if a specific path is currently active */
+  const isActive = (path) => location.pathname === path
+
+  return (
+    <>
+      {/* 
+       * The navigation bar uses a dark 'slate-800' background to match the GoT theme.
+       * We also added a bottom border in 'yellow-600' to give it that "Golden Hand" look.
+       */}
+      <nav className="bg-slate-800 border-b border-yellow-600 px-6 py-4 shadow-xl sticky top-0 z-[60]">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+
+          {/* 
+            LOGO / SITE TITLE
+            We use a 'Link' component from react-router-dom to ensure 
+            that clicking the title takes the user back to the home page 
+            without a full browser refresh.
+          */}
+          <Link to="/" className="flex items-center gap-3 text-yellow-500 text-2xl font-black tracking-widest uppercase hover:scale-105 transition-transform active:scale-95">
+            <span className="text-3xl">⚔️</span>
+            <span>Game of Thrones <span className="text-white">Wiki</span></span>
+          </Link>
+
+          {/* NAVIGATION LINKS & CONTROLS */}
+          <div className="flex items-center gap-6">
+
+            {/* Main Page Links (Hidden on small screens) */}
+            <div className="hidden md:flex gap-8 mr-4 items-center">
+              {[
+                { path: '/', label: 'Home' },
+                { path: '/characters', label: 'Characters' },
+                { path: '/houses', label: 'Houses' },
+                { path: '/books', label: 'Books' }
+              ].map(link => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`font-bold transition-colors uppercase text-sm tracking-widest ${isActive(link.path) ? 'text-yellow-400 underline underline-offset-8' : 'text-gray-300 hover:text-yellow-400'
+                    }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+
+              {/* 
+                THE TECHNICAL NOTES BUTTON
+                Opens the modal explaining the project's logic and architecture.
+              */}
+              <button
+                onClick={() => setIsNotesOpen(true)}
+                className="bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-500 px-4 py-2 rounded-xl border border-yellow-500/30 text-[10px] font-black uppercase tracking-widest transition-all"
+              >
+                📜 Maester's Notes
+              </button>
+            </div>
+
+            {/* 
+              AUDIO CONTROLS GROUP
+              This section allows the user to control the atmospheric background music.
+              It's a nice immersive feature I added for the midterm.
+            */}
+            <div className="flex items-center bg-slate-900/50 p-1.5 rounded-full border border-slate-700/50 gap-1 shadow-inner">
+
+              {/* 
+                PLAY/STOP BUTTON
+                Toggles the 'isPlaying' state. 
+                We use a fancy conditional string for the template classes to 
+                change the look depending on whether music is active.
+              */}
+              <button
+                onClick={() => setIsPlaying(!isPlaying)}
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-full transition-all active:scale-95 ${isPlaying
+                  ? 'bg-yellow-500 text-slate-900 font-black shadow-[0_0_10px_rgba(234,179,8,0.4)]'
+                  : 'bg-transparent text-gray-500 hover:text-gray-300'
+                  }`}
+                title={isPlaying ? 'Stop Music' : 'Play Music'}
+              >
+                <span className="text-lg">{isPlaying ? '⏹️' : '▶️'}</span>
+                <span className="text-[10px] uppercase tracking-tighter hidden sm:inline">
+                  {isPlaying ? 'Stop' : 'Play'}
+                </span>
+              </button>
+
+              {/* 
+                MUTE/UNMUTE TOGGLE 
+                Allows silencing the music without stopping the playback progress.
+              */}
+              <button
+                onClick={() => setIsMuted(!isMuted)}
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-full transition-all active:scale-95 ${!isMuted && isPlaying
+                  ? 'bg-yellow-500/20 text-yellow-500 font-black'
+                  : 'bg-transparent text-gray-500 hover:text-gray-300'
+                  }`}
+                title={isMuted ? 'Unmute' : 'Mute'}
+              >
+                <span className="text-lg">{isMuted ? '🔇' : '🔊'}</span>
+                <span className="text-[10px] uppercase tracking-tighter hidden sm:inline">
+                  {isMuted ? 'Muted' : 'Unmuted'}
+                </span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </nav>
+
+      {/* RENDER THE PROJECT NOTES COMPONENT */}
+      <ProjectNotes
+        isOpen={isNotesOpen}
+        onClose={() => setIsNotesOpen(false)}
+      />
+    </>
+  )
+}
+
+export default Navbar

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background Circle (matches --citadel-accent) -->
+  <circle cx="256" cy="256" r="240" fill="#92400e" opacity="0.1" />
+  
+  <!-- Outer Ring (Gold/Accent) -->
+  <circle cx="256" cy="256" r="230" fill="none" stroke="#92400e" stroke-width="20" />
+  
+  <!-- Interlocking Maester Links -->
+  <g fill="none" stroke="#92400e" stroke-width="45" stroke-linecap="round">
+    <!-- First Link -->
+    <path d="M180,256 A76,76 0 1,1 332,256 A76,76 0 1,1 180,256" />
+    <!-- Second Link Interlocking -->
+    <path d="M280,256 A76,76 0 1,1 432,256 A76,76 0 1,1 280,256" />
+    
+    <!-- Link Bridge Overlay for 3D effect -->
+    <path d="M180,256 A76,76 0 0,1 256,180" stroke="#92400e" />
+  </g>
+  
+  <!-- Small Inner Symbols for Detail -->
+  <circle cx="256" cy="256" r="10" fill="#92400e" />
+</svg>

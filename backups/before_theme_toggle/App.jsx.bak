@@ -1,0 +1,65 @@
+import { useState } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Navbar from './components/Navbar'
+import AudioController from './components/AudioController'
+import NowPlaying from './components/NowPlaying'
+import HomePage from './pages/HomePage'
+import CharactersPage from './pages/CharactersPage'
+import HousesPage from './pages/HousesPage'
+import BooksPage from './pages/BooksPage'
+import DetailPage from './pages/DetailPage'
+
+/**
+ * MAIN APP COMPONENT
+ * ------------------
+ * This is the entry point and the "Iron Throne" of our React application.
+ * It sets up the global layout, handles top-level state for audio,
+ * and defines the routing architecture using React Router.
+ */
+function App() {
+  /* 
+   * GLOBAL AUDIO STATE
+   * ------------------
+   * These states are declared here so they can be shared between:
+   * 1. AudioController (which actually plays the sound)
+   * 2. Navbar (which provides the toggle buttons)
+   * 3. NowPlaying (which shows the floating tracker)
+   */
+  const [isMuted, setIsMuted] = useState(true); 
+  const [isPlaying, setIsPlaying] = useState(false); // Default to stopped
+
+  return (
+    <BrowserRouter>
+      {/* GLOBAL WRAPPER: Ensuring the dark theme and white text baseline */}
+      <div className="min-h-screen bg-slate-900 text-white">
+        
+        {/* NON-UI BACKGROUND LOGIC: Managing music across the entire app */}
+        <AudioController isMuted={isMuted} isPlaying={isPlaying} setIsPlaying={setIsPlaying} />
+        
+        {/* FLOATING UI: Current track indicator */}
+        <NowPlaying isPlaying={isPlaying} />
+        
+        {/* NAVIGATION: Shared header across all archive pages */}
+        <Navbar 
+          isMuted={isMuted} 
+          setIsMuted={setIsMuted} 
+          isPlaying={isPlaying} 
+          setIsPlaying={setIsPlaying} 
+        />
+
+        {/* PAGE ROUTING: Defining the paths for the Archive categories and Detail views */}
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/characters" element={<CharactersPage />} />
+          <Route path="/houses" element={<HousesPage />} />
+          <Route path="/books" element={<BooksPage />} />
+          
+          {/* DYNAMIC DETAIL ROUTE: Handles all individual item views */}
+          <Route path="/detail/:type/:id" element={<DetailPage />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
+  )
+}
+
+export default App

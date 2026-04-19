@@ -1,0 +1,383 @@
+import { useParams, Link, useNavigate } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import * as api from '../services/api'
+
+/**
+ * DETAIL PAGE
+ * -----------
+ * A dynamic page that handles Characters, Houses, and Books.
+ * It uses the URL parameters (type and id) to decide what to fetch from the Citadel.
+ * One of its key features is "Relation Resolution" - it converts API URLs 
+ * (like character/12) into human-readable names (like Jon Snow).
+ */
+function DetailPage() {
+  const { type, id } = useParams()
+  const navigate = useNavigate()
+
+  /* --- STATE MANAGEMENT --- */
+  const [data, setData] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  /* 
+   * This state holds the names of related entities that we resolved from URLs.
+   * Example: { father: "Ned Stark", mother: "Catelyn Stark" }
+   */
+  const [resolvedNames, setResolvedNames] = useState({})
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true)
+      try {
+        let result
+        // Select the correct API method based on the entity type
+        if (type === 'characters') result = await api.getCharacterById(id)
+        else if (type === 'houses') result = await api.getHouseById(id)
+        else if (type === 'books') result = await api.getBookById(id)
+        else throw new Error("Unknown detail type")
+
+        setData(result)
+
+        /* 
+         * RELATION RESOLUTION LOGIC
+         * -------------------------
+         * The official API often returns URLs instead of names for parents, spouses, etc.
+         * I implemented this loop to fetch those names individually so the user 
+         * doesn't see "anapioficeandfire.com/api/characters/12".
+         */
+        const namesToResolve = {}
+        if (type === 'characters') {
+          // Resolve Father, Mother, and Spouse
+          if (result.father && result.father !== '')
+            namesToResolve.father = await api.fetchNameFromUrl(result.father)
+          if (result.mother && result.mother !== '')
+            namesToResolve.mother = await api.fetchNameFromUrl(result.mother)
+          if (result.spouse && result.spouse !== '')
+            namesToResolve.spouse = await api.fetchNameFromUrl(result.spouse)
+
+          // Allegiances are an array of house URLs
+          if (result.allegiances?.length > 0) {
+            namesToResolve.allegiances = await Promise.all(
+              result.allegiances.map(url => api.fetchNameFromUrl(url))
+            )
+          }
+        } else if (type === 'houses') {
+          // Resolve House-specific relations
+          if (result.overlord) namesToResolve.overlord = await api.fetchNameFromUrl(result.overlord)
+          if (result.currentLord) namesToResolve.currentLord = await api.fetchNameFromUrl(result.currentLord)
+          if (result.heir) namesToResolve.heir = await api.fetchNameFromUrl(result.heir)
+          if (result.founder) namesToResolve.founder = await api.fetchNameFromUrl(result.founder)
+        }
+
+        setResolvedNames(namesToResolve)
+      } catch (err) {
+        console.error("Archive error:", err)
+        setError("Failed to fetch details. The Citadel archives might be incomplete.")
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchData()
+  }, [type, id]) // Re-run if ID in URL changes (like clicking a father link)
+
+  /* --- UI LOADERS & ERRORS --- */
+
+  if (loading) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[70vh]">
+        <div className="animate-spin text-6xl mb-6">⚔️</div>
+        <p className="text-yellow-500 font-black tracking-widest uppercase animate-pulse">Consulting the Grand Maester...</p>
+      </div>
+    )
+  }
+
+  if (error || !data) {
+    return (
+      <div className="max-w-4xl mx-auto px-6 py-24 text-center">
+        <h1 className="text-6xl font-black text-red-500 mb-6 uppercase tracking-tighter">Valar Morghulis</h1>
+        <p className="text-gray-400 text-xl mb-12 font-medium">{error || "This entity does not exist in our records."}</p>
+        <button
+          onClick={() => navigate(-1)}
+          className="px-8 py-4 bg-yellow-600 hover:bg-yellow-500 text-white rounded-2xl transition-all font-black uppercase tracking-widest shadow-lg shadow-yellow-600/20"
+        >
+          Return to Library
+        </button>
+      </div>
+    )
+  }
+
+  /* 
+   * HELPER RENDERER: renderSection
+   * ------------------------------
+   * A reusable sub-component to display blocks of data with a consistent design.
+   */
+  const renderSection = (title, content, icon) => {
+    // Hide section if content is empty or null
+    if (!content || (Array.isArray(content) && content.length === 0) || content === "") return null
+
+    return (
+      <div className="mb-10 last:mb-0">
+        <h3 className="text-yellow-500 text-xs uppercase tracking-[0.2em] font-black mb-4 flex items-center gap-3">
+          <span className="text-lg opacity-80">{icon}</span> {title}
+        </h3>
+        <div className="text-gray-200 bg-slate-800/30 backdrop-blur-md border border-white/5 rounded-2xl p-6 shadow-xl">
+          {Array.isArray(content) ? (
+            // Grid layout for list items (like Titles)
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {content.map((item, idx) => (
+                <li key={idx} className="flex items-center gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-yellow-500/40" />
+                  <span className="font-medium text-slate-300">{item}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="font-medium text-slate-300 leading-relaxed">{content}</p>
+          )}
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="min-h-screen pb-24">
+      {/* 
+        HERO HEADER
+        Displays the main name and the first alias/title. 
+        Features a background image with a dark gradient overlay.
+      */}
+      <div className="relative h-[400px] w-full flex items-end overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent z-10" />
+          <img
+            src="/got_background.webp"
+            alt="Westeros"
+            className="w-full h-full object-cover grayscale opacity-20 scale-105"
+            onError={(e) => {
+              // Fallback image if local assets fail
+              e.target.src = "https://images.unsplash.com/photo-1519074063912-ad2fe3f5190a?auto=format&fit=crop&q=80&w=2000"
+            }}
+          />
+        </div>
+
+        <div className="relative z-20 max-w-7xl mx-auto w-full px-6 pb-12 animate-fade-in">
+          <Link to={`/${type}`} className="text-yellow-500/60 hover:text-yellow-500 mb-6 inline-flex items-center gap-2 transition-all text-xs font-black uppercase tracking-widest group">
+            <span className="group-hover:-translate-x-1 transition-transform">←</span> BACK TO {type.toUpperCase()}
+          </Link>
+          <h1 className="text-6xl md:text-8xl font-black text-white leading-none tracking-tighter m-0 uppercase drop-shadow-2xl">
+            {data.name || data.title || "Unknown"}
+          </h1>
+          {(data.aliases?.length > 0) && (
+            <p className="text-2xl md:text-3xl text-yellow-500/70 font-serif italic mt-4 tracking-tight">
+              "{data.aliases[0]}"
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 mt-12">
+
+        {/* PROFILE SIDEBAR: Core fast-metadata */}
+        <div className="lg:col-span-4 lg:sticky lg:top-8 self-start">
+          <div className="bg-slate-800/40 backdrop-blur-xl border border-white/5 rounded-3xl p-10 shadow-2xl relative overflow-hidden">
+            <h2 className="text-2xl font-black text-white mb-8 border-b border-white/5 pb-6 uppercase tracking-widest">About</h2>
+
+            <div className="space-y-8">
+              {/* RENDERING CHARACTER METADATA */}
+              {type === 'characters' && (
+                <>
+                  {data.gender && (
+                    <div>
+                      <label className="text-slate-500 text-[10px] uppercase font-black tracking-widest block mb-1 opacity-80">Gender</label>
+                      <span className="text-white text-xl font-bold">{data.gender}</span>
+                    </div>
+                  )}
+                  {data.culture && (
+                    <div>
+                      <label className="text-slate-500 text-[10px] uppercase font-black tracking-widest block mb-1 opacity-80">Culture</label>
+                      <span className="text-white text-xl font-bold">{data.culture}</span>
+                    </div>
+                  )}
+                  {data.born && (
+                    <div>
+                      <label className="text-slate-500 text-[10px] uppercase font-black tracking-widest block mb-1 opacity-80">Born</label>
+                      <span className="text-white text-lg font-medium font-serif italic leading-tight block">{data.born}</span>
+                    </div>
+                  )}
+                  {data.died && (
+                    <div>
+                      <label className="text-slate-500 text-[10px] uppercase font-black tracking-widest block mb-1 opacity-80">Died</label>
+                      <span className="text-red-400 text-lg font-medium">{data.died}</span>
+                    </div>
+                  )}
+                </>
+              )}
+
+              {/* RENDERING HOUSE METADATA */}
+              {type === 'houses' && (
+                <>
+                  {data.region && (
+                    <div>
+                      <label className="text-slate-500 text-[10px] uppercase font-black tracking-widest block mb-1 opacity-80">Region</label>
+                      <span className="text-white text-xl font-bold">{data.region}</span>
+                    </div>
+                  )}
+                  {data.words && (
+                    <div>
+                      <label className="text-slate-500 text-[10px] uppercase font-black tracking-widest block mb-1 opacity-80">Words</label>
+                      <span className="text-yellow-500 text-lg font-medium font-serif italic">"{data.words}"</span>
+                    </div>
+                  )}
+                </>
+              )}
+
+              {/* RENDERING BOOK METADATA */}
+              {type === 'books' && (
+                <>
+                  {data.publisher && (
+                    <div>
+                      <label className="text-slate-500 text-[10px] uppercase font-black tracking-widest block mb-1 opacity-80">Publisher</label>
+                      <span className="text-white text-xl font-bold">{data.publisher}</span>
+                    </div>
+                  )}
+                  {data.released && (
+                    <div>
+                      <label className="text-slate-500 text-[10px] uppercase font-black tracking-widest block mb-1 opacity-80">Released</label>
+                      <span className="text-white text-xl font-bold">{new Date(data.released).toLocaleDateString()}</span>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+
+            {/* Visual background glow decor */}
+            <div className="absolute -top-10 -right-10 w-32 h-32 bg-yellow-500/5 rounded-full blur-3xl" />
+          </div>
+        </div>
+
+
+        {/* DETAILED INFO AREA */}
+        <div className="lg:col-span-8 space-y-4">
+
+          {/* CHARACTER-SPECIFIC SECTIONS */}
+          {type === 'characters' && (
+            <div className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
+              {renderSection("Titles", data.titles, "🛡️")}
+              {renderSection("Aliases", data.aliases, "🎭")}
+
+              {/* FAMILY TREE & BONDS SECTIION */}
+              <div className="mb-10">
+                <h3 className="text-yellow-500 text-xs uppercase tracking-[0.2em] font-black mb-1 flex items-center gap-3">
+                  <span className="text-lg opacity-80">👪</span> Lineage & Bonds
+                </h3>
+                {/* Fallback note for missing API data */}
+                {(resolvedNames.father === null && resolvedNames.mother === null) && (
+                  <p className="text-[10px] text-slate-500 italic mb-4 opacity-70">* Specific lineage records are missing for this character in the public archives.</p>
+                )}
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                  {[
+                    { label: "Father", val: resolvedNames.father, url: data.father },
+                    { label: "Mother", val: resolvedNames.mother, url: data.mother },
+                    { label: "Spouse", val: resolvedNames.spouse, url: data.spouse },
+                    { label: "Allegiances", val: resolvedNames.allegiances?.join(", "), url: null }
+                  ].map((item, i) => {
+                    const relationId = item.url ? item.url.split('/').pop() : null;
+                    const isNavigableLink = relationId && !isNaN(relationId);
+
+                    return (
+                      <div key={i} className="bg-slate-800/30 backdrop-blur-md border border-white/5 rounded-2xl p-5 hover:border-yellow-500/30 transition-all group/cell">
+                        <p className="text-slate-500 text-[10px] uppercase font-black tracking-widest mb-2 opacity-80">{item.label}</p>
+                        {isNavigableLink ? (
+                          <Link
+                            to={`/detail/characters/${relationId}`}
+                            className="text-yellow-500 font-bold hover:text-yellow-400 transition-colors flex items-center gap-2"
+                          >
+                            {item.val}
+                            <span className="text-[10px] opacity-0 group-hover/cell:opacity-100 transition-opacity whitespace-nowrap">↗</span>
+                          </Link>
+                        ) : (
+                          <p className="text-white font-bold">{item.val || "Unknown"}</p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {renderSection("Media Appearances", data.tvSeries, "📺")}
+              {renderSection("Played By", data.playedBy, "🎬")}
+            </div>
+          )}
+
+          {/* HOUSE-SPECIFIC SECTIONS */}
+          {type === 'houses' && (
+            <div className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
+              {data.words && renderSection("Words", data.words, "🗣️")}
+              {data.coatOfArms && renderSection("Coat of Arms", data.coatOfArms, "🛡️")}
+
+              {/* LEADERSHIP GRID */}
+              <div className="mb-10">
+                <h3 className="text-yellow-500 text-xs uppercase tracking-[0.2em] font-black mb-4 flex items-center gap-3">
+                  <span className="text-lg opacity-80">👑</span> Leadership
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {[
+                    { label: "Current Lord", val: resolvedNames.currentLord, url: data.currentLord, type: 'characters' },
+                    { label: "Heir", val: resolvedNames.heir, url: data.heir, type: 'characters' },
+                    { label: "Overlord", val: resolvedNames.overlord, url: data.overlord, type: 'houses' },
+                  ].map((item, i) => {
+                    const targetId = item.url ? item.url.split('/').pop() : null;
+                    const canLink = targetId && !isNaN(targetId);
+
+                    return (
+                      <div key={i} className="bg-slate-800/30 backdrop-blur-md border border-white/5 rounded-2xl p-5 hover:border-yellow-500/30 transition-all group/cell">
+                        <p className="text-slate-500 text-[10px] uppercase font-black tracking-widest mb-2 opacity-80">{item.label}</p>
+                        {canLink ? (
+                          <Link to={`/detail/${item.type}/${targetId}`} className="text-yellow-500 font-bold hover:text-yellow-400 flex items-center gap-2">
+                            {item.val} <span className="text-[10px] opacity-0 group-hover/cell:opacity-100 transition-opacity">↗</span>
+                          </Link>
+                        ) : (
+                          <p className="text-white font-bold">{item.val || "None"}</p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {renderSection("Titles", data.titles, "📜")}
+              {renderSection("Seats", data.seats, "🏰")}
+              {renderSection("Ancestral Weapons", data.ancestralWeapons, "⚔️")}
+            </div>
+          )}
+
+          {/* BOOK-SPECIFIC SECTIONS */}
+          {type === 'books' && (
+            <div className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
+              {renderSection("Authors", data.authors, "✍️")}
+              {renderSection("ISBN", data.isbn, "🔢")}
+              {renderSection("Media Type", data.mediaType, "📄")}
+              {renderSection("Total Pages", `${data.numberOfPages} pages`, "📖")}
+              {renderSection("Characters Record", data.characters?.length > 0 ? `${data.characters.length} characters documented in this volume` : null, "👥")}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Hero Fade Animation style */}
+      <style>{`
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+          animation: fadeIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+      `}</style>
+    </div>
+  )
+}
+
+export default DetailPage

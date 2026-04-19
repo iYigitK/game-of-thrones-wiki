@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  /* THEME TOKENS: NIGHT MODE (Default) */
+  --citadel-bg: #0f172a;
+  --citadel-surface: #1e293b;
+  --citadel-surface-alt: #0f172a;
+  --citadel-text: #f1f5f9;
+  --citadel-text-muted: #94a3b8;
+  --citadel-accent: #eab308;
+  --citadel-accent-hover: #facc15;
+  --citadel-border: #334155;
+  --citadel-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+
+  font-family: var(--sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme='light'] {
+  /* THEME TOKENS: DAY MODE (Parchment) */
+  --citadel-bg: #fcf9f2;      /* Aged Parchment */
+  --citadel-surface: #f3efdf;  /* Thick scroll cover */
+  --citadel-surface-alt: #e9e4d0;
+  --citadel-text: #1c1917;    /* Deep ink */
+  --citadel-text-muted: #57534e;
+  --citadel-accent: #92400e;   /* Deep wax seal gold */
+  --citadel-accent-hover: #b45309;
+  --citadel-border: #d6d3d1;
+  --citadel-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--citadel-bg);
+  color: var(--citadel-text);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom scrollbar optimized for Citadel aesthetic */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--citadel-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--citadel-border);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--citadel-accent);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
